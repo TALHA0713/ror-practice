@@ -3,6 +3,7 @@ require "test_helper"
 class UsersControllerTest < ActionDispatch::IntegrationTest
   setup do
     @user = users(:one)
+    sign_in @user
   end
 
   test "should get index" do
@@ -17,7 +18,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
   test "should create user" do
     assert_difference("User.count") do
-      post users_url, params: { user: { email: @user.email, first_name: @user.first_name, last_name: @user.last_name, phone: @user.phone, twitter: @user.twitter } }
+      post users_url, params: { user: { email: "created@example.com", first_name: @user.first_name, last_name: @user.last_name, phone: @user.phone, twitter: @user.twitter } }
     end
 
     assert_redirected_to user_url(User.last)

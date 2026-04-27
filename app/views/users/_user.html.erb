@@ -1,4 +1,7 @@
-<div id="<%= dom_id user %>" class="table-responsive">
+<% users = Array(local_assigns[:users] || user) %>
+<% table_id = local_assigns[:table_id] || (users.one? ? dom_id(users.first) : "users_table") %>
+
+<div id="<%= table_id %>" class="table-responsive mb-3">
   <table class="table table-striped table-hover align-middle">
     <thead class="table-light">
       <tr>
@@ -7,17 +10,35 @@
         <th scope="col">Email</th>
         <th scope="col">Phone</th>
         <th scope="col">Twitter</th>
+        <% if local_assigns[:show_actions] %>
+          <th scope="col" class="text-end">Actions</th>
+        <% end %>
       </tr>
     </thead>
 
     <tbody>
-      <tr>
-        <td><%= user.first_name %></td>
-        <td><%= user.last_name %></td>
-        <td><%= user.email %></td>
-        <td><%= user.phone %></td>
-        <td><%= user.twitter %></td>
-      </tr>
+      <% if users.any? %>
+        <% users.each do |user| %>
+          <tr id="<%= dom_id user %>">
+            <td><%= user.first_name %></td>
+            <td><%= user.last_name %></td>
+            <td><%= user.email %></td>
+            <td><%= user.phone %></td>
+            <td><%= user.twitter %></td>
+            <% if local_assigns[:show_actions] %>
+              <td class="text-end">
+                <%= link_to "Show", user, class: "btn btn-sm btn-outline-primary" %>
+              </td>
+            <% end %>
+          </tr>
+        <% end %>
+      <% else %>
+        <tr>
+          <td colspan="<%= local_assigns[:show_actions] ? 6 : 5 %>" class="text-center text-muted">
+            No users found.
+          </td>
+        </tr>
+      <% end %>
     </tbody>
   </table>
 </div>

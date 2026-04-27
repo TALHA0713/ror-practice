@@ -1,4 +1,4 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
   <div class="container-fluid">
     <%= link_to "My App", root_path, class: "navbar-brand" %>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -7,19 +7,35 @@
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav me-auto mb-2 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link" href="<%= about_path %>">About</a>
+          <%= link_to "About", about_path, class: "nav-link" %>
         </li>
-         <li class="nav-item">
-          <a class="nav-link" href="<%= users_path %>">User</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="<%= new_user_path %>">Add User</a>
-        </li>
+
+        <% if user_signed_in? %>
+          <li class="nav-item">
+            <%= link_to "Users", users_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Add User", new_user_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Account", edit_user_registration_path, class: "nav-link" %>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to "Sign Up", new_user_registration_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Login", new_user_session_path, class: "nav-link" %>
+          </li>
+        <% end %>
       </ul>
-      <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
+
+      <% if user_signed_in? %>
+        <div class="d-flex align-items-center gap-2">
+          <span class="navbar-text text-light"><%= current_user.email %></span>
+          <%= button_to "Logout", destroy_user_session_path, method: :delete, class: "btn btn-outline-light btn-sm", form: { class: "d-inline" } %>
+        </div>
+      <% end %>
     </div>
   </div>
 </nav>

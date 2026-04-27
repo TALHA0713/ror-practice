@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  resources :users
+  devise_for :users, path: "account"
+  get "/users/sign_out", to: redirect("/account/sign_in")
+  resources :users, constraints: { id: /\d+/ }
   get "/about", to: "home#about"
   root "home#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

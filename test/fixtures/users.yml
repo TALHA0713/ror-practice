@@ -3,13 +3,13 @@
 one:
   first_name: MyString
   last_name: MyString
-  email: MyString
+  email: one@example.com
   phone: MyString
   twitter: MyString
 
 two:
   first_name: MyString
   last_name: MyString
-  email: MyString
+  email: two@example.com
   phone: MyString
   twitter: MyString

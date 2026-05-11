@@ -27,7 +27,7 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "solid_cache"
 gem "solid_queue"
 gem "solid_cable"
-gem 'devise', '~> 5.0', '>= 5.0.3'
+gem 'devise', '~> 5.0'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
